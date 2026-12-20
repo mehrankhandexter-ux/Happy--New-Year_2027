@@ -302,7 +302,7 @@ document.getElementById("musicBtn").classList.remove("hidden");
 function unlock() {
 const password = document.getElementById("pass").value.trim();
 
-if(password.toUpperCase() === SECRET_CODE) {
+ if(password.toUpperCase() === SECRET_CODE.toUpperCase()) {
 document.getElementById("error").textContent = "Unlocked ✨";
 go("home");
 } else {
