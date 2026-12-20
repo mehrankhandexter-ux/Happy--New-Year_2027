@@ -5,8 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-
-<title>A New Year Surprise for My Favorite Person ❤️</title>
+<title>A New Year Surprise for Beautiful Person ❤️</title>
 
 <style>
 :root {
@@ -14,20 +13,13 @@
   --gold2:#f5dfaa;
 }
 
-* {
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
   background:radial-gradient(ellipse at top,#211a0d,#090909 55%,#050505);
   color:#f8f1e5;
   font-family:Georgia,serif;
-  min-height:100vh;
 }
 
 button {
@@ -39,10 +31,6 @@ button {
   border-radius:30px;
   font-weight:bold;
   margin:8px;
-}
-
-button:hover {
-  filter:brightness(1.12);
 }
 
 section {
@@ -66,16 +54,10 @@ section {
 h1,h2 {
   color:var(--gold2);
   font-weight:normal;
-  line-height:1.2;
 }
 
-h1 {
-  font-size:clamp(40px,9vw,70px);
-}
-
-h2 {
-  font-size:clamp(30px,7vw,48px);
-}
+h1 { font-size:clamp(40px,9vw,70px); }
+h2 { font-size:clamp(30px,7vw,48px); }
 
 p {
   line-height:1.8;
@@ -83,9 +65,7 @@ p {
   font-size:16px;
 }
 
-.gold {
-  color:var(--gold);
-}
+.gold { color:var(--gold); }
 
 .eyebrow {
   color:var(--gold);
@@ -101,9 +81,7 @@ p {
   margin:25px auto;
 }
 
-.hidden {
-  display:none!important;
-}
+.hidden { display:none!important; }
 
 input {
   width:min(300px,100%);
@@ -145,7 +123,6 @@ input {
   border-radius:12px;
   overflow:hidden;
   background:#15120c;
-  min-height:190px;
 }
 
 .photo img {
@@ -156,7 +133,7 @@ input {
 }
 
 #countdown {
-  display:flex;
+  display:none;
   justify-content:center;
   gap:10px;
   flex-wrap:wrap;
@@ -172,7 +149,7 @@ input {
 
 .timebox strong {
   display:block;
-  font:28px Arial;
+  font:35px Arial;
   color:var(--gold2);
 }
 
@@ -192,7 +169,66 @@ input {
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:4;
+  z-index:10;
+}
+
+/* GIFT BOX SCREEN */
+
+#giftGate {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:radial-gradient(ellipse at center,#30220e,#080808 75%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.giftPanel {
+  width:min(420px,100%);
+  padding:35px 20px;
+  text-align:center;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:#100e0a;
+  box-shadow:0 0 45px #b58a3c33;
+}
+
+.giftIcon {
+  font-size:100px;
+  display:block;
+  margin:20px auto;
+  animation:giftPulse 1.5s infinite;
+}
+
+@keyframes giftPulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.12); }
+}
+
+#starRain {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  top:-30px;
+  color:#f5dfaa;
+  font-size:20px;
+  animation:fall 1.8s linear forwards;
+  text-shadow:0 0 12px #ffdc82;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
 }
 
 footer {
@@ -202,25 +238,27 @@ footer {
   font-size:12px;
 }
 
-@media(max-width:480px) {
-  .panel {
-    padding:26px 17px;
-  }
-
-  .letter {
-    font-size:15px;
-  }
-
-  .timebox {
-    min-width:65px;
-  }
-}
 </style>
 </head>
 
 <body>
 
 <canvas id="fireworks"></canvas>
+<div id="starRain"></div>
+
+<!-- GIFT BOX -->
+
+<div id="giftGate" class="hidden">
+  <div class="giftPanel">
+    <div class="eyebrow">A Little Surprise For You</div>
+    <span class="giftIcon">🎁</span>
+    <h2>Your Next Surprise</h2>
+    <p>A little gift is waiting for you.</p>
+    <button id="openGiftBtn" onclick="openGift()">
+      Open Your Gift 🎀
+    </button>
+  </div>
+</div>
 
 <audio id="music" src="music.mp3" loop preload="none"></audio>
 
@@ -234,26 +272,15 @@ footer {
 
 <section id="welcome">
 <div class="panel">
-
 <div class="eyebrow">A Little Surprise • 2027</div>
-
 <h1>For <span class="gold">Crush</span></h1>
-
 <div class="rule"></div>
-
 <p>
 Some words are better shared gently.<br>
 And some surprises are made with sincerity.
 </p>
-
-<p class="small">
-A small page, with a heartfelt message.
-</p>
-
-<button onclick="go('lock')">
-Open Your Surprise ✨
-</button>
-
+<p class="small">A small page, with a heartfelt message.</p>
+<button onclick="go('lock')">Open Your Surprise ✨</button>
 </div>
 </section>
 
@@ -262,32 +289,19 @@ Open Your Surprise ✨
 
 <section id="lock" class="hidden">
 <div class="panel">
-
 <div class="eyebrow">A Private Little Moment</div>
-
 <h2>One Tiny Secret</h2>
-
 <p>Enter the secret code to continue.</p>
 
-<input
-id="pass"
-type="password"
-placeholder="Secret password"
-autocomplete="off"
->
+<input id="pass" type="password"
+placeholder="Secret password" autocomplete="off">
 
 <br>
 
-<button onclick="unlock()">
-Unlock ❤️
-</button>
+<button onclick="unlock()">Unlock ❤️</button>
 
 <p id="error" class="small"></p>
-
-<p class="small">
-Hint: A special name and the new year.
-</p>
-
+<p class="small">Hint: A special name and the new year.</p>
 </div>
 </section>
 
@@ -299,66 +313,82 @@ Hint: A special name and the new year.
 
 <div class="eyebrow">With Warm Wishes</div>
 
-<h1>
-Happy New Year<br>
-<span class="gold">2027</span>
-</h1>
+<h1>Happy New Year<br><span class="gold">2027</span></h1>
 
 <p>
-Dear Favorite Person, may the year ahead bring you peace,
+Dear Crush, may the year ahead bring you peace,
 happiness, good health and countless beautiful moments.
 </p>
 
 <div class="rule"></div>
 
-<div class="eyebrow">
-Countdown to a New Beginning
-</div>
+<div class="eyebrow">The Final Moments</div>
 
-<div id="countdown">
-
-<div class="timebox">
-<strong id="days">--</strong>
-<span>DAYS</span>
-</div>
-
-<div class="timebox">
-<strong id="hours">--</strong>
-<span>HOURS</span>
-</div>
-
-<div class="timebox">
-<strong id="mins">--</strong>
-<span>MINUTES</span>
-</div>
-
-<div class="timebox">
-<strong id="secs">--</strong>
-<span>SECONDS</span>
-</div>
-
-</div>
-
-<p class="small">
-Pakistan Time • 1 January 2027
+<p id="timerMessage" class="small">
+A beautiful new beginning is waiting...
 </p>
 
+<div id="countdown">
+<div class="timebox">
+<strong id="secs">5</strong>
+<span>SECONDS</span>
+</div>
+</div>
+
+<p class="small">Pakistan Time • 1 January 2027</p>
+
+<button onclick="go('gallery')">See Our Memories 📸</button>
+
+</div>
+</section>
+
+
+<!-- MEMORIES -->
+
+<section id="gallery" class="hidden">
+<div class="panel">
+
+<div class="eyebrow">Little Moments</div>
+<h2>Memories 📸</h2>
+
+<p>Some moments deserve to be remembered.</p>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="579bad23fd3c849d50c927a0714c3bb5.jpg"
+alt="Memory 1">
+</div>
+
+<div class="photo">
+<img src="5cbf03c204052234d88eef61c5639275.jpg"
+alt="Memory 2">
+</div>
+
+<div class="photo">
+<img src="f4f7ff221f5f8020fd4a0c7af4e3db68.jpg"
+alt="Memory 3">
+</div>
+
+</div>
+
+<p class="small">Some memories stay special forever.</p>
+
 <button onclick="go('letter')">
-Read My Letter 💌
+Open Your Special Message 💌
 </button>
 
 </div>
 </section>
 
 
-<!-- LETTER -->
+<!-- SPECIAL SMS AFTER MEMORIES -->
 
 <section id="letter" class="hidden">
 <div class="panel">
 
 <div class="eyebrow">A Message From The Heart</div>
-
-<h2>A Sincere Note</h2>
+<h2>A Sincere Note 💌</h2>
 
 <div class="letter">Assalam-o-Alaikum!
 
@@ -374,65 +404,10 @@ Main nahi chahta ke hamare darmiyan koi misunderstanding rahe. Umeed hai aap mer
 
 <div class="rule"></div>
 
-<p class="gold">
-With Respect and Best Wishes ❤️
-</p>
-
-<button onclick="go('gallery')">
-Continue ✨
-</button>
-
-</div>
-</section>
-
-
-<!-- PHOTO GALLERY -->
-
-<section id="gallery" class="hidden">
-<div class="panel">
-
-<div class="eyebrow">Little Moments</div>
-
-<h2>Memories 📸</h2>
-
-<p>
-Some moments deserve to be remembered.
-</p>
-
-<div class="gallery">
-
-<div class="photo">
-<img
-src="579bad23fd3c849d50c927a0714c3bb5.jpg"
-alt="Memory 1"
-onerror="this.alt='Photo 1 not found'"
->
-</div>
-
-<div class="photo">
-<img
-src="5cbf03c204052234d88eef61c5639275.jpg"
-alt="Memory 2"
-onerror="this.alt='Photo 2 not found'"
->
-</div>
-
-<div class="photo">
-<img
-src="f4f7ff221f5f8020fd4a0c7af4e3db68.jpg"
-alt="Memory 3"
-onerror="this.alt='Photo 3 not found'"
->
-</div>
-
-</div>
-
-<p class="small">
-Photos are displayed from your GitHub repository.
-</p>
+<p class="gold">With Respect and Best Wishes ❤️</p>
 
 <button onclick="go('final')">
-One Last Surprise ❤️
+One Last Surprise ✨
 </button>
 
 </div>
@@ -444,15 +419,11 @@ One Last Surprise ❤️
 <section id="final" class="hidden">
 <div class="panel">
 
-<div class="eyebrow">
-A Fresh Page • A Kind Beginning
-</div>
+<div class="eyebrow">A Fresh Page • A Kind Beginning</div>
 
 <h1>2027 ✨</h1>
 
-<h2>
-Wishing You Peace & Happiness, Crush.
-</h2>
+<h2>Wishing You Peace & Happiness, Crush.</h2>
 
 <p>
 I hope the new year brings lighter days,
@@ -465,18 +436,14 @@ beautiful surprises and reasons to smile.
 Celebrate With Fireworks 🎆
 </button>
 
-<p class="small">
-Made with Special Care ❤️
-</p>
+<p class="small">Made with Special Care ❤️</p>
 
 </div>
 </section>
 
 </main>
 
-<footer>
-A New Year 2027 Surprise • Made With Care
-</footer>
+<footer>A New Year 2027 Surprise • Made With Care</footer>
 
 
 <script>
@@ -486,25 +453,83 @@ A New Year 2027 Surprise • Made With Care
 const SECRET_CODE = "Happy2027";
 
 
-// NAVIGATION
+// PAGE NAVIGATION WITH GIFT BOX
+
+let pendingPage = null;
 
 function go(id) {
+  pendingPage = id;
 
-  document.querySelectorAll("main section")
-  .forEach(s => s.classList.add("hidden"));
-
-  document.getElementById(id)
+  document.getElementById("giftGate")
   .classList.remove("hidden");
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  document.getElementById("openGiftBtn").disabled = false;
 
-  if(id === "home") {
-    document.getElementById("musicBtn")
+  document.getElementById("openGiftBtn")
+  .textContent = "Open Your Gift 🎀";
+}
+
+
+// OPEN GIFT + STAR RAIN
+
+function openGift() {
+
+  const btn = document.getElementById("openGiftBtn");
+
+  btn.disabled = true;
+  btn.textContent = "Surprise Opening... ✨";
+
+  starRain();
+
+  setTimeout(() => {
+
+    document.querySelectorAll("main section")
+    .forEach(s => s.classList.add("hidden"));
+
+    document.getElementById(pendingPage)
     .classList.remove("hidden");
+
+    document.getElementById("giftGate")
+    .classList.add("hidden");
+
+    if(pendingPage === "home") {
+      document.getElementById("musicBtn")
+      .classList.remove("hidden");
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+  },1800);
+
+}
+
+
+// STAR RAIN EFFECT
+
+function starRain() {
+
+  const area = document.getElementById("starRain");
+
+  area.innerHTML = "";
+
+  for(let i=0;i<75;i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = ["✦","★","✧","✨"][Math.floor(Math.random()*4)];
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.animationDelay = Math.random()*1.2 + "s";
+    star.style.fontSize = (12+Math.random()*20) + "px";
+
+    area.appendChild(star);
+
   }
+
+  setTimeout(() => {
+    area.innerHTML = "";
+  },3500);
 
 }
 
@@ -518,8 +543,7 @@ function unlock() {
 
   if(password.toUpperCase() === SECRET_CODE.toUpperCase()) {
 
-    document.getElementById("error")
-    .textContent = "Unlocked ✨";
+    document.getElementById("error").textContent = "";
 
     go("home");
 
@@ -536,47 +560,65 @@ function unlock() {
 // ENTER KEY
 
 document.getElementById("pass")
-.addEventListener("keydown", function(e) {
+.addEventListener("keydown",function(e) {
 
-  if(e.key === "Enter") {
-    unlock();
-  }
+  if(e.key === "Enter") unlock();
 
 });
 
 
-// COUNTDOWN
+// COUNTDOWN: SHOW ONLY LAST 5 SECONDS
 
 const target =
 new Date("2027-01-01T00:00:00+05:00").getTime();
 
+let newYearReached = false;
+
 function tick() {
 
-  const d = Math.max(0,target-Date.now());
+  const remaining = target - Date.now();
 
-  document.getElementById("days").textContent =
-  Math.floor(d/86400000);
+  const countdown = document.getElementById("countdown");
+  const message = document.getElementById("timerMessage");
 
-  document.getElementById("hours").textContent =
-  Math.floor(d/3600000)%24;
+  if(remaining > 0 && remaining <= 5000) {
 
-  document.getElementById("mins").textContent =
-  Math.floor(d/60000)%60;
+    countdown.style.display = "flex";
 
-  document.getElementById("secs").textContent =
-  Math.floor(d/1000)%60;
+    document.getElementById("secs").textContent =
+    Math.ceil(remaining / 1000);
+
+    message.textContent = "Get ready... ✨";
+
+  } else if(remaining > 5000) {
+
+    countdown.style.display = "none";
+
+    message.textContent =
+    "A beautiful new beginning is waiting...";
+
+  } else {
+
+    countdown.style.display = "none";
+
+    message.textContent = "Happy New Year 2027! 🎉";
+
+    if(!newYearReached) {
+      newYearReached = true;
+      celebrate();
+    }
+
+  }
 
 }
 
 tick();
-
-setInterval(tick,1000);
+setInterval(tick,250);
 
 
 // BACKGROUND MUSIC
 
 const music = document.getElementById("music");
-
 const musicBtn = document.getElementById("musicBtn");
 
 async function toggleMusic() {
@@ -586,22 +628,19 @@ async function toggleMusic() {
     if(music.paused) {
 
       await music.play();
-
       musicBtn.textContent = "♫ Pause Music";
 
     } else {
 
       music.pause();
-
       musicBtn.textContent = "♫ Play Music";
 
     }
 
-  } catch(error) {
+  } catch(e) {
 
     musicBtn.textContent = "Music Not Available";
-
-    console.log("Music error:",error);
+    console.log(e);
 
   }
 
@@ -611,22 +650,17 @@ async function toggleMusic() {
 // FIREWORKS
 
 const canvas = document.getElementById("fireworks");
-
 const ctx = canvas.getContext("2d");
 
 let particles = [];
 
 function fit() {
-
-  canvas.width = window.innerWidth;
-
-  canvas.height = window.innerHeight;
-
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
 }
 
 fit();
-
-window.addEventListener("resize",fit);
+addEventListener("resize",fit);
 
 
 function burst(x,y) {
@@ -634,19 +668,13 @@ function burst(x,y) {
   for(let i=0;i<70;i++) {
 
     const a = Math.random()*Math.PI*2;
-
     const speed = 1+Math.random()*4;
 
     particles.push({
-
-      x:x,
-      y:y,
-
+      x,y,
       vx:Math.cos(a)*speed,
       vy:Math.sin(a)*speed,
-
       life:80
-
     });
 
   }
@@ -663,11 +691,8 @@ function animate() {
   particles.forEach(p => {
 
     p.x += p.vx;
-
     p.y += p.vy;
-
     p.vy += 0.025;
-
     p.life--;
 
     ctx.fillStyle =
