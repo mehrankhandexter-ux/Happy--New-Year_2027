@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>A New Year Surprise for Favorite Person❤️</title>
+
+<style>
+:root {
+  --gold:#d8b56a;
+  --gold2:#f5dfaa;
+  --black:#080808;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#211a0d,#090909 55%,#050505);
+  color:#f8f1e5;
+  font-family:Georgia,serif;
+}
+button {
+  cursor:pointer;
+  border:1px solid var(--gold);
+  background:linear-gradient(135deg,#e8ca88,#a77c32);
+  color:#15100a;
+  padding:13px 24px;
+  border-radius:30px;
+  font-weight:bold;
+  margin:8px;
+}
+section {
+  min-height:100vh;
+  padding:65px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.panel {
+  width:min(760px,100%);
+  text-align:center;
+  padding:35px 22px;
+  border:1px solid #80683e;
+  border-radius:22px;
+  background:linear-gradient(145deg,#1c1810ee,#080808ee);
+  box-shadow:0 20px 80px #0009;
+}
+h1,h2 {color:var(--gold2);font-weight:normal}
+h1 {font-size:clamp(40px,9vw,70px)}
+h2 {font-size:clamp(30px,7vw,48px)}
+p {line-height:1.8;color:#e5dccb;font-size:16px}
+.gold {color:var(--gold)}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font:11px Arial;
+  text-transform:uppercase;
+}
+.rule {
+  width:90px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
+}
+.hidden {display:none!important}
+input {
+  width:min(300px,100%);
+  padding:14px;
+  border:1px solid #80683e;
+  border-radius:10px;
+  background:#100e0a;
+  color:white;
+  text-align:center;
+  font-size:16px;
+  margin:12px;
+}
+.small {font:12px Arial;color:#b9ad96}
+.letter {
+  white-space:pre-line;
+  text-align:left;
+  background:#f4ead3;
+  color:#2b2112;
+  padding:25px;
+  border-radius:5px;
+  line-height:1.9;
+  font-size:16px;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:14px;
+  margin-top:25px;
+}
+.photo {
+  border:1px solid #8f713e;
+  border-radius:12px;
+  overflow:hidden;
+  background:#15120c;
+}
+.photo img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+#countdown {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+.timebox {
+  min-width:70px;
+  padding:12px;
+  border:1px solid #80683e;
+  border-radius:12px;
+}
+.timebox strong {
+  display:block;
+  font:28px Arial;
+  color:var(--gold2);
+}
+.timebox span {
+  font:10px Arial;
+  color:#b9ad96;
+}
+#musicBtn {
+  position:fixed;
+  right:12px;
+  bottom:12px;
+  z-index:5;
+}
+#puzzle {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  width:min(300px,100%);
+  margin:25px auto;
+}
+.tile {
+  aspect-ratio:1;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  background:#302515;
+  color:var(--gold2);
+  font-size:25px;
+}
+.tile.empty {
+  background:#090909;
+  border:1px dashed #80683e;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#9e8b67;
+  font-size:12px;
+}
+#fireworks {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:4;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<button id="musicBtn" class="hidden" onclick="toggleMusic()">♫ Play Music</button>
+
+<main>
+
+<!-- WELCOME -->
+<section id="welcome">
+<div class="panel">
+<div class="eyebrow">A Little Surprise • 2027</div>
+<h1>For <span class="gold">Crush</span></h1>
+<div class="rule"></div>
+<p>Some words are better shared gently.<br>
+And some surprises are made with sincerity.</p>
+<p class="small">A small page, with a heartfelt message.</p>
+<button onclick="go('lock')">Open Your Surprise ✨</button>
+</div>
+</section>
+
+<!-- PASSWORD -->
+<section id="lock" class="hidden">
+<div class="panel">
+<div class="eyebrow">A Private Little Moment</div>
+<h2>One Tiny Secret</h2>
+<p>Enter the secret code to continue.</p>
+<input id="pass" type="password" placeholder="Secret password">
+<br>
+<button onclick="unlock()">Unlock ❤️</button>
+<p id="error" class="small"></p>
+<p class="small">Hint: A special name and the new year.</p>
+</div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="hidden">
+<div class="panel">
+<div class="eyebrow">With Warm Wishes</div>
+<h1>Happy New Year<br><span class="gold">2027</span></h1>
+<p>Dear Favorite Person, may the year ahead bring you peace,
+happiness, good health and countless beautiful moments.</p>
+<div class="rule"></div>
+<div class="eyebrow">Countdown to a New Beginning</div>
+<div id="countdown">
+<div class="timebox"><strong id="days">--</strong><span>DAYS</span></div>
+<div class="timebox"><strong id="hours">--</strong><span>HOURS</span></div>
+<div class="timebox"><strong id="mins">--</strong><span>MINUTES</span></div>
+<div class="timebox"><strong id="secs">--</strong><span>SECONDS</span></div>
+</div>
+<p class="small">Pakistan Time • 1 January 2027</p>
+<button onclick="go('letter')">Read My Letter 💌</button>
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="hidden">
+<div class="panel">
+<div class="eyebrow">A Message From The Heart</div>
+<h2>A Sincere Note</h2>
+
+<div class="letter">Assalam-o-Alaikum!
+
+Umeed karta hoon aap khairiyat se hongi. 🙂
+
+Main nahi chahta ke hamare darmiyan koi misunderstanding rahe. Umeed hai aap meri baat samjhein gi. 🙂</div>
+
+<div class="rule"></div>
+<p class="gold">With Respect and Best Wishes ❤️</p>
+<button onclick="go('gallery')">Continue</button>
+</div>
+</section>
+
+<!-- PHOTOS -->
+<section id="gallery" class="hidden">
+<div class="panel">
+<div class="eyebrow">Little Moments</div>
+<h2>Memories 📸</h2>
+<p>Some moments deserve to be remembered.</p>
+
+<div class="gallery">
+<div class="photo">
+<img src="579bad23fd3c849d50c927a0714c3bb5.jpg" alt="Memory 1">
+</div>
+<div class="photo">
+<img src="5cbf03c204052234d88eef61c5639275.jpg" alt="Memory 2">
+</div>
+<div class="photo">
+<img src="f4f7ff221f5f8020fd4a0c7af4e3db68.jpg" alt="Memory 3">
+</div>
+</div>
+
+<p class="small">Photos are displayed from your GitHub repository.</p>
+<button onclick="go('puzzle')">Play a Little Game 🧩</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+<div class="panel">
+<div class="eyebrow">A Fresh Page • A Kind Beginning</div>
+<h1>2027 ✨</h1>
+<h2>Wishing You Peace & Happiness, Crush.</h2>
+<p>I hope the new year brings lighter days,
+beautiful surprises and reasons to smile.</p>
+<div class="rule"></div>
+<button onclick="celebrate()">Celebrate With Fireworks 🎆</button>
+<p class="small">Made with Spically Parson❤️</p>
+</div>
+</section>
+
+</main>
+
+<footer>A New Year 2027 Surprise • Made With Care</footer>
+
+<script>
+
+// PASSWORD
+const SECRET_CODE = "Happy2027";
+
+// NAVIGATION
+function go(id) {
+document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+
+if(id === "home") {
+document.getElementById("musicBtn").classList.remove("hidden");
+}
+}
+
+// UNLOCK
+function unlock() {
+const password = document.getElementById("pass").value.trim();
+
+if(password.toUpperCase() === SECRET_CODE) {
+document.getElementById("error").textContent = "Unlocked ✨";
+go("home");
+} else {
+document.getElementById("error").textContent = "Wrong password. Try again.";
+}
+}
+
+// ENTER KEY
+document.getElementById("pass").addEventListener("keydown",e=>{
+if(e.key === "Enter") unlock();
+});
+
+// COUNTDOWN
+const target = new Date("2027-01-01T00:00:00+05:00").getTime();
+
+function tick() {
+let d = Math.max(0,target-Date.now());
+
+document.getElementById("days").textContent = Math.floor(d/86400000);
+document.getElementById("hours").textContent = Math.floor(d/3600000)%24;
+document.getElementById("mins").textContent = Math.floor(d/60000)%60;
+document.getElementById("secs").textContent = Math.floor(d/1000)%60;
+}
+tick();
+setInterval(tick,1000);
+
+// BACKGROUND MUSIC
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+async function toggleMusic() {
+try {
+if(music.paused) {
+await music.play();
+musicBtn.textContent = "♫ Pause Music";
+} else {
+music.pause();
+musicBtn.textContent = "♫ Play Music";
+}
+} catch(e) {
+musicBtn.textContent = "Music Not Available";
+}
+}
+
+// SLIDING PUZZLE
+let puzzleNumbers = [];
+
+function drawPuzzle() {
+const board = document.querySelector("#puzzle");
+board.innerHTML = "";
+
+puzzleNumbers.forEach((number,index)=>{
+const tile = document.createElement("button");
+tile.className = "tile" + (number===0 ? " empty" : "");
+tile.textContent = number===0 ? "" : number;
+tile.onclick = ()=>moveTile(index);
+board.appendChild(tile);
+});
+}
+
+function moveTile(index) {
+const empty = puzzleNumbers.indexOf(0);
+
+const neighbors = [
+index-3,index+3,
+index-1,index+1
+];
+
+if(neighbors.includes(empty)) {
+if((index%3===0 && empty===index-1) ||
+(index%3===2 && empty===index+1)) return;
+
+[puzzleNumbers[index],puzzleNumbers[empty]] =
+[puzzleNumbers[empty],puzzleNumbers[index]];
+
+drawPuzzle();
+checkPuzzle();
+}
+}
+
+function shufflePuzzle() {
+puzzleNumbers = [1,2,3,4,5,6,7,8,0];
+
+for(let i=0;i<150;i++) {
+const empty = puzzleNumbers.indexOf(0);
+const possible = [];
+
+if(empty>=3) possible.push(empty-3);
+if(empty<6) possible.push(empty+3);
+if(empty%3!==0) possible.push(empty-1);
+if(empty%3!==2) possible.push(empty+1);
+
+const move = possible[Math.floor(Math.random()*possible.length)];
+
+[puzzleNumbers[empty],puzzleNumbers[move]] =
+[puzzleNumbers[move],puzzleNumbers[empty]];
+}
+
+document.getElementById("puzzleMessage").textContent = "Good luck!";
+drawPuzzle();
+}
+
+function checkPuzzle() {
+if(puzzleNumbers.join(",")==="1,2,3,4,5,6,7,8,0") {
+document.getElementById("puzzleMessage").textContent =
+"Congratulations! You solved it! ❤️";
+}
+}
+
+shufflePuzzle();
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function fit() {
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+}
+fit();
+addEventListener("resize",fit);
+
+function burst(x,y) {
+for(let i=0;i<70;i++) {
+let a=Math.random()*Math.PI*2;
+let speed=1+Math.random()*4;
+particles.push({
+x,y,
+vx:Math.cos(a)*speed,
+vy:Math.sin(a)*speed,
+life:80
+});
+}
+}
+
+function animate() {
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles=particles.filter(p=>p.life>0);
+
+particles.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=0.025;
+p.life--;
+ctx.fillStyle=`rgba(238,195,105,${p.life/80})`;
+ctx.fillRect(p.x,p.y,3,3);
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+function celebrate() {
+for(let i=0;i<7;i++) {
+setTimeout(()=>{
+burst(Math.random()*canvas.width,
+Math.random()*canvas.height*0.65);
+},i*280);
+}
+}
+
+</script>
+</body>
+</html>
